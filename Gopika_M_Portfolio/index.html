@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071522">
+  <meta name="description" content="Portfolio of a Python Full Stack Developer. Explore projects, technical skills and contact information.">
+  <title>Gopika M | Python Full Stack Developer</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #071522;
+      --bg-soft: #0b1d2c;
+      --panel: #102638;
+      --panel-light: #143247;
+      --cyan: #48d9e8;
+      --cyan-soft: rgba(72, 217, 232, .12);
+      --text: #edf7fb;
+      --muted: #9bb1bf;
+      --border: rgba(151, 194, 211, .15);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "DM Sans", sans-serif;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .navbar-brand { font-family: "Space Grotesk", sans-serif; }
+    a { text-decoration: none; }
+    .text-muted-custom { color: var(--muted) !important; }
+    .text-cyan { color: var(--cyan) !important; }
+    .section-padding { padding: 100px 0; }
+    .section-kicker {
+      color: var(--cyan);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .19em;
+      text-transform: uppercase;
+      margin-bottom: 13px;
+    }
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -.045em;
+      margin-bottom: 15px;
+    }
+    .section-subtitle { color: var(--muted); max-width: 620px; line-height: 1.8; }
+
+    /* Navigation */
+    .navbar {
+      background: rgba(7, 21, 34, .86);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      padding: 16px 0;
+    }
+    .navbar-brand { font-weight: 700; letter-spacing: -.04em; color: var(--text); font-size: 1.35rem; }
+    .brand-dot { color: var(--cyan); }
+    .navbar-nav .nav-link {
+      color: #b9cbd5;
+      font-size: .92rem;
+      margin: 0 9px;
+      transition: color .2s ease;
+    }
+    .navbar-nav .nav-link:hover, .navbar-nav .nav-link.active { color: var(--cyan); }
+    .navbar-toggler { border-color: var(--border); }
+    .navbar-toggler:focus { box-shadow: 0 0 0 .15rem var(--cyan-soft); }
+    .navbar-toggler-icon { filter: invert(1); }
+
+    /* Buttons */
+    .btn-cyan {
+      color: #04202a;
+      background: var(--cyan);
+      border: 1px solid var(--cyan);
+      border-radius: 9px;
+      padding: 12px 21px;
+      font-weight: 700;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .btn-cyan:hover { color: #04202a; background: #75e8f0; transform: translateY(-3px); box-shadow: 0 10px 28px rgba(72,217,232,.18); }
+    .btn-outline-cyan {
+      color: var(--cyan);
+      border: 1px solid rgba(72,217,232,.55);
+      border-radius: 9px;
+      padding: 12px 21px;
+      font-weight: 600;
+    }
+    .btn-outline-cyan:hover { color: var(--bg); background: var(--cyan); border-color: var(--cyan); }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      padding: 135px 0 85px;
+      background:
+        radial-gradient(ellipse at 78% 38%, rgba(26, 126, 151, .18), transparent 35%),
+        radial-gradient(ellipse at 8% 90%, rgba(28, 87, 119, .16), transparent 34%);
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 330px; height: 330px;
+      border: 1px solid rgba(72,217,232,.08);
+      border-radius: 50%;
+      right: 7%; top: 19%;
+      box-shadow: 0 0 0 35px rgba(72,217,232,.018), 0 0 0 70px rgba(72,217,232,.012);
+      pointer-events: none;
+    }
+    .availability {
+      display: inline-flex; align-items: center; gap: 9px;
+      color: #b9d4dc; background: rgba(72,217,232,.07);
+      border: 1px solid rgba(72,217,232,.2);
+      border-radius: 30px; padding: 8px 13px; font-size: .82rem;
+      margin-bottom: 25px;
+    }
+    .availability-dot { width: 7px; height: 7px; background: #5be3b0; border-radius: 50%; box-shadow: 0 0 12px #5be3b0; }
+    .hero h1 {
+      font-size: clamp(3rem, 7vw, 5.7rem);
+      line-height: 1.02; letter-spacing: -.065em; font-weight: 700;
+      margin-bottom: 18px;
+    }
+    .hero-role { font-size: clamp(1.2rem, 2.3vw, 1.65rem); color: #bdd0d9; margin-bottom: 20px; }
+    .hero-description { max-width: 570px; color: var(--muted); line-height: 1.9; font-size: 1.02rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
+    .social-links { display: flex; gap: 17px; margin-top: 31px; }
+    .social-links a {
+      color: #a9c0cc; width: 39px; height: 39px; display: grid; place-items: center;
+      border: 1px solid var(--border); border-radius: 50%; transition: .2s ease;
+    }
+    .social-links a:hover { color: var(--cyan); border-color: var(--cyan); transform: translateY(-3px); }
+    .profile-wrap { display: flex; justify-content: center; position: relative; z-index: 1; }
+    .profile-frame {
+      width: min(350px, 78vw); aspect-ratio: 1; padding: 12px;
+      border: 1px solid rgba(72,217,232,.42); border-radius: 34px;
+      background: linear-gradient(145deg, rgba(72,217,232,.16), rgba(16,38,56,.4));
+      transform: rotate(3deg); box-shadow: 0 25px 80px rgba(0,0,0,.25);
+    }
+    .profile-frame img {
+      width: 100%; height: 100%; object-fit: cover; border-radius: 25px;
+      transform: rotate(-3deg); background: var(--panel);
+    }
+    .profile-fallback {
+      width: 100%; height: 100%; border-radius: 25px; display: grid; place-items: center;
+      color: var(--cyan); font: 700 5rem "Space Grotesk"; background: linear-gradient(145deg,#15394b,#0b1d2c);
+    }
+    .floating-tag {
+      position: absolute; bottom: 12%; left: -4%; background: var(--panel);
+      border: 1px solid var(--border); padding: 12px 16px; border-radius: 12px;
+      color: var(--text); box-shadow: 0 15px 35px rgba(0,0,0,.22); font-size: .88rem;
+    }
+    .floating-tag i { color: var(--cyan); margin-right: 7px; }
+
+    /* About */
+    .about-panel, .skill-card, .project-card, .timeline-card, .contact-card {
+      background: linear-gradient(145deg, rgba(16,38,56,.94), rgba(10,29,44,.94));
+      border: 1px solid var(--border); border-radius: 18px;
+    }
+    .about-panel { padding: 32px; }
+    .about-panel p { color: var(--muted); line-height: 1.9; }
+    .detail-line { display: flex; gap: 12px; margin-top: 17px; color: #c7d8df; }
+    .detail-line i { color: var(--cyan); }
+
+    /* Skills */
+    .skill-card { height: 100%; padding: 24px; transition: .25s ease; }
+    .skill-card:hover, .project-card:hover, .contact-card:hover {
+      transform: translateY(-6px); border-color: rgba(72,217,232,.45);
+    }
+    .skill-icon {
+      width: 48px; height: 48px; border-radius: 13px; display: grid; place-items: center;
+      color: var(--cyan); background: var(--cyan-soft); font-size: 1.4rem; margin-bottom: 17px;
+    }
+    .skill-card h3 { font-size: 1.08rem; margin-bottom: 8px; }
+    .skill-card p { color: var(--muted); font-size: .9rem; line-height: 1.7; margin: 0; }
+
+    /* Projects */
+    .project-card { height: 100%; overflow: hidden; transition: .25s ease; }
+    .project-visual {
+      min-height: 190px; display: grid; place-items: center; position: relative; overflow: hidden;
+      background: radial-gradient(circle at 50% 40%, rgba(72,217,232,.2), transparent 55%), #0b1d2c;
+      border-bottom: 1px solid var(--border);
+    }
+    .project-visual::before, .project-visual::after {
+      content: ""; position: absolute; border: 1px solid rgba(72,217,232,.16); border-radius: 50%;
+      width: 210px; height: 210px;
+    }
+    .project-visual::after { width: 270px; height: 270px; }
+    .project-visual i { color: var(--cyan); font-size: 4rem; z-index: 1; }
+    .project-content { padding: 25px; }
+    .project-content p { color: var(--muted); line-height: 1.8; }
+    .tech-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 17px 0 22px; }
+    .tech-tags span {
+      color: #aeeaf0; background: rgba(72,217,232,.08);
+      border: 1px solid rgba(72,217,232,.16); border-radius: 30px;
+      padding: 5px 10px; font-size: .76rem;
+    }
+    .project-link { color: var(--cyan); font-weight: 600; }
+    .project-link:hover { color: #a3f4f7; }
+
+    /* Education */
+    .timeline { border-left: 1px solid rgba(72,217,232,.35); margin-left: 8px; padding-left: 27px; }
+    .timeline-item { position: relative; padding-bottom: 28px; }
+    .timeline-item:last-child { padding-bottom: 0; }
+    .timeline-item::before {
+      content: ""; position: absolute; left: -34px; top: 5px; width: 13px; height: 13px;
+      border-radius: 50%; background: var(--cyan); box-shadow: 0 0 0 5px rgba(72,217,232,.1);
+    }
+    .timeline-card { padding: 22px 25px; }
+    .timeline-card p { color: var(--muted); margin: 7px 0 0; }
+
+    /* Contact */
+    .contact-card { padding: 30px; height: 100%; transition: .25s ease; }
+    .contact-card i { color: var(--cyan); font-size: 1.5rem; }
+    .contact-card h3 { font-size: 1.05rem; margin: 14px 0 7px; }
+    .contact-card a, .contact-card p { color: var(--muted); margin: 0; overflow-wrap: anywhere; }
+    .contact-card a:hover { color: var(--cyan); }
+    .contact-cta {
+      background: linear-gradient(120deg, rgba(72,217,232,.12), rgba(20,50,71,.65));
+      border: 1px solid rgba(72,217,232,.2); border-radius: 20px; padding: 42px;
+    }
+    footer { border-top: 1px solid var(--border); padding: 25px 0; color: var(--muted); font-size: .88rem; }
+    .back-to-top {
+      position: fixed; right: 22px; bottom: 22px; width: 43px; height: 43px;
+      display: grid; place-items: center; color: var(--bg); background: var(--cyan);
+      border-radius: 12px; opacity: 0; visibility: hidden; transition: .2s ease; z-index: 10;
+    }
+    .back-to-top.show { opacity: 1; visibility: visible; }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 991px) {
+      .navbar-nav { padding: 15px 0; }
+      .hero { min-height: auto; }
+      .profile-wrap { margin-top: 55px; }
+      .floating-tag { left: 0; }
+    }
+    @media (max-width: 575px) {
+      .section-padding { padding: 75px 0; }
+      .hero { padding-top: 120px; }
+      .about-panel, .contact-cta { padding: 24px; }
+      .floating-tag { left: -2%; bottom: 5%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#home">GOPIKA M<span class="brand-dot">.</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+        aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+          <li class="nav-item ms-lg-2"><a class="btn btn-cyan btn-sm px-3 mt-2 mt-lg-0" href="#contact">Let's Talk</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero" id="home">
+    <div class="container position-relative">
+      <div class="row align-items-center">
+        <div class="col-lg-7 order-2 order-lg-1">
+          <div class="availability"><span class="availability-dot"></span> Open to opportunities</div>
+          <p class="section-kicker mb-3">Hello, I'm</p>
+          <h1>Gopika <span class="text-cyan">M.</span></h1>
+          <div class="hero-role">Python <span class="text-cyan">Full Stack</span> Developer</div>
+          <p class="hero-description">
+            I’m a BCA graduate passionate about building practical web applications.
+            I enjoy turning ideas into clean, user-friendly experiences using Python,
+            Django and modern web technologies.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-cyan">Explore My Work <i class="bi bi-arrow-up-right ms-1"></i></a>
+            <a href="#contact" class="btn btn-outline-cyan">Contact Me</a>
+          </div>
+          <div class="social-links">
+            <!-- Replace # with your real profile URLs -->
+            <a href="https://github.com/" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github"></i></a>
+            <a href="https://www.linkedin.com/in/gopikampaniker" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            <a href="mailto:gopikampaniker@gmail.com" aria-label="Email"><i class="bi bi-envelope"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-5 order-1 order-lg-2">
+          <div class="profile-wrap">
+            <div class="profile-frame">
+              <!-- Professional profile photo: profile.webp -->
+              <img src="profile.webp" alt="Gopika M - professional profile photo"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+              <div class="profile-fallback" style="display:none;">G</div>
+            </div>
+            <div class="floating-tag"><i class="bi bi-code-slash"></i> Building with purpose</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section class="section-padding" id="about">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-4 reveal">
+          <p class="section-kicker">Get to know me</p>
+          <h2 class="section-title">About <span class="text-cyan">Me</span></h2>
+          <p class="section-subtitle">Curious mind. Continuous learner. Future-focused developer.</p>
+        </div>
+        <div class="col-lg-8 reveal">
+          <div class="about-panel">
+            <h3 class="h4 mb-3">A little about my journey</h3>
+            <p>
+              I’m a Bachelor of Computer Applications (BCA) graduate with an interest
+              in backend and full stack web development. I’m currently developing my
+              skills in Python, Django, Django REST Framework and frontend technologies.
+            </p>
+            <p class="mb-0">
+              I believe in learning by building. Working on real-world project ideas helps
+              me improve my problem-solving skills, understand application workflows and
+              write better code step by step.
+            </p>
+            <div class="row mt-3">
+              <div class="col-sm-6">
+                <div class="detail-line"><i class="bi bi-mortarboard"></i><span>BCA Graduate</span></div>
+                <div class="detail-line"><i class="bi bi-code-slash"></i><span>Python & Django</span></div>
+              </div>
+              <div class="col-sm-6">
+                <div class="detail-line"><i class="bi bi-geo-alt"></i><span>Kerala, India</span></div>
+                <div class="detail-line"><i class="bi bi-lightbulb"></i><span>Always learning</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="section-padding" id="skills" style="background: rgba(11,29,44,.58);">
+    <div class="container">
+      <div class="text-center mb-5 reveal">
+        <p class="section-kicker">What I work with</p>
+        <h2 class="section-title">Technical <span class="text-cyan">Skills</span></h2>
+        <p class="section-subtitle mx-auto">Technologies I use and continue to strengthen through practice and projects.</p>
+      </div>
+      <div class="row g-3">
+        <div class="col-6 col-md-4 col-lg-3 reveal"><div class="skill-card"><div class="skill-icon"><i class="bi bi-code-slash"></i></div><h3>Python</h3><p>Programming fundamentals and application logic.</p></div></div>
+        <div class="col-6 col-md-4 col-lg-3 reveal"><div class="skill-card"><div class="skill-icon"><i class="bi bi-server"></i></div><h3>Django</h3><p>Backend development and web application structure.</p></div></div>
+        <div class="col-6 col-md-4 col-lg-3 reveal"><div class="skill-card"><div class="skill-icon"><i class="bi bi-braces"></i></div><h3>Django REST</h3><p>Building REST APIs with Django REST Framework.</p></div></div>
+        <div class="col-6 col-md-4 col-lg-3 reveal"><div class="skill-card"><div class="skill-icon"><i class="bi bi-database"></i></div><h3>MySQL</h3><p>Relational database design and queries.</p></div></div>
+        <div class="col-6 col-md-4 col-lg-3 reveal"><div class="skill-card"><div class="skill-icon"><i class="bi bi-filetype-html"></i></div><h3>HTML5</h3><p>Semantic and accessible web page structure.</p></div></div>
+        <div class="col-6 col-md-4 col-lg-3 reveal"><div class="skill-card"><div class="skill-icon"><i class="bi bi-filetype-css"></i></div><h3>CSS3</h3><p>Responsive layouts, styling and visual design.</p></div></div>
+        <div class="col-6 col-md-4 col-lg-3 reveal"><div class="skill-card"><div class="skill-icon"><i class="bi bi-bootstrap"></i></div><h3>Bootstrap</h3><p>Responsive interfaces and reusable components.</p></div></div>
+        <div class="col-6 col-md-4 col-lg-3 reveal"><div class="skill-card"><div class="skill-icon"><i class="bi bi-braces-asterisk"></i></div><h3>React</h3><p>Component-based frontend development.</p></div></div>
+        <div class="col-6 col-md-4 col-lg-3 reveal"><div class="skill-card"><div class="skill-icon"><i class="bi bi-filetype-js"></i></div><h3>JavaScript</h3><p>DOM basics and interactive web experiences.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section-padding" id="projects">
+    <div class="container">
+      <div class="mb-5 reveal">
+        <p class="section-kicker">What I've been building</p>
+        <h2 class="section-title">Featured <span class="text-cyan">Projects</span></h2>
+        <p class="section-subtitle">Two project highlights showcasing my work across web development, backend APIs and technology-driven solutions.</p>
+      </div>
+
+      <div class="row g-4 align-items-stretch">
+        <div class="col-lg-6 reveal">
+          <article class="project-card h-100">
+            <div class="project-visual"><i class="bi bi-arrow-left-right"></i></div>
+            <div class="project-content">
+              <p class="section-kicker mb-2">Full Stack Web Application</p>
+              <h3 class="h3">BorrowBuddy</h3>
+              <p>
+                A community-based item lending and borrowing platform that connects borrowers
+                with lenders. Borrowers can register, explore available items and send requests
+                with borrowing dates. Lenders can list and manage items, view incoming requests
+                and update request statuses. The project also includes payment-record handling.
+              </p>
+              <div class="tech-tags">
+                <span>Python</span><span>Django</span><span>Django REST Framework</span>
+                <span>MySQL</span><span>HTML</span><span>CSS</span><span>Bootstrap</span>
+              </div>
+              <p class="text-cyan small fw-semibold mb-0">
+                Authentication • Item Management • Borrow Requests • Payment Records
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-lg-6 reveal">
+          <article class="project-card h-100">
+            <div class="project-visual"><i class="bi bi-flower1"></i></div>
+            <div class="project-content">
+              <p class="section-kicker mb-2">Agriculture & AI Support Platform</p>
+              <h3 class="h3">AgriConnect</h3>
+              <p>
+                An integrated agriculture platform designed to connect farmers, users,
+                agricultural officers, fertilizer dealers and equipment dealers. It brings
+                together government scheme requests, product and fertilizer orders, equipment
+                booking and rentals, communication, complaints and order tracking. AI-assisted
+                features include image-based crop disease prediction and crop yield forecasting.
+              </p>
+              <div class="tech-tags">
+                <span>Python</span><span>Django</span><span>Flutter</span><span>Dart</span>
+                <span>MySQL</span><span>HTML</span><span>CSS</span><span>Bootstrap</span>
+                <span>JavaScript</span>
+              </div>
+              <p class="text-cyan small fw-semibold mb-0">
+                Scheme Support • Crop Disease Prediction • Yield Forecasting • Orders & Rentals
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section class="section-padding" id="education" style="background: rgba(11,29,44,.58);">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4 reveal">
+          <p class="section-kicker">My background</p>
+          <h2 class="section-title">Education & <span class="text-cyan">Learning</span></h2>
+          <p class="section-subtitle">The academic foundation and technical learning behind my developer journey.</p>
+        </div>
+        <div class="col-lg-8 reveal">
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-card">
+                <span class="text-cyan small fw-semibold">Bachelor's Degree</span>
+                <h3 class="h5 mt-2 mb-1">Bachelor of Computer Applications (BCA)</h3>
+                <p>Gurudeva College</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-card">
+                <span class="text-cyan small fw-semibold">Professional Learning</span>
+                <h3 class="h5 mt-2 mb-1">Python Full Stack Development</h3>
+                <p>Learning Python, Django, REST APIs, databases and frontend development.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section-padding" id="contact">
+    <div class="container">
+      <div class="text-center mb-5 reveal">
+        <p class="section-kicker">Have a project or opportunity?</p>
+        <h2 class="section-title">Let's <span class="text-cyan">Connect</span></h2>
+        <p class="section-subtitle mx-auto">I’d be happy to connect, learn and explore opportunities in web development.</p>
+      </div>
+      <div class="row g-3 mb-5">
+        <div class="col-md-4 reveal">
+          <div class="contact-card text-center">
+            <i class="bi bi-envelope"></i><h3>Email</h3>
+            <a href="mailto:gopikampaniker@gmail.com">gopikampaniker@gmail.com</a>
+          </div>
+        </div>
+        <div class="col-md-4 reveal">
+          <div class="contact-card text-center">
+            <i class="bi bi-github"></i><h3>GitHub</h3>
+            <a href="https://github.com/" target="_blank" rel="noopener">Add your GitHub profile</a>
+          </div>
+        </div>
+        <div class="col-md-4 reveal">
+          <div class="contact-card text-center">
+            <i class="bi bi-linkedin"></i><h3>LinkedIn</h3>
+            <a href="https://www.linkedin.com/in/gopikampaniker" target="_blank" rel="noopener">linkedin.com/in/gopikampaniker</a>
+          </div>
+        </div>
+      </div>
+      <div class="contact-cta text-center reveal">
+        <h3 class="h3 mb-3">Let's build something meaningful.</h3>
+        <p class="text-muted-custom mb-4">Have an opportunity or want to say hello? Send me an email.</p>
+        <a class="btn btn-cyan" href="mailto:gopikampaniker@gmail.com">Say Hello <i class="bi bi-send ms-1"></i></a>
+        <!-- Put your resume PDF in this folder and name it resume.pdf -->
+        <a class="btn btn-outline-cyan ms-sm-2 mt-2 mt-sm-0" href="resume.pdf" download>
+          <i class="bi bi-download me-1"></i> Download Resume
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
+      <span>© <span id="year"></span> Gopika M. All rights reserved.</span>
+      <span>Designed & built with <span class="text-cyan">♥</span> and code.</span>
+    </div>
+  </footer>
+
+  <a href="#home" class="back-to-top" id="backToTop" aria-label="Back to top"><i class="bi bi-arrow-up"></i></a>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Automatically show the current year.
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Reveal sections smoothly when they enter the screen.
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach((element) => {
+      revealObserver.observe(element);
+    });
+
+    // Highlight the navigation link for the section currently in view.
+    const sections = document.querySelectorAll("header[id], section[id]");
+    const navLinks = document.querySelectorAll(".navbar .nav-link");
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          navLinks.forEach((link) => {
+            link.classList.toggle(
+              "active",
+              link.getAttribute("href") === "#" + entry.target.id
+            );
+          });
+        }
+      });
+    }, { rootMargin: "-35% 0px -55% 0px" });
+
+    sections.forEach((section) => sectionObserver.observe(section));
+
+    // Close the mobile navigation after selecting a section.
+    document.querySelectorAll("#mainNav .nav-link").forEach((link) => {
+      link.addEventListener("click", () => {
+        const menu = document.getElementById("mainNav");
+        if (menu.classList.contains("show")) {
+          bootstrap.Collapse.getOrCreateInstance(menu).hide();
+        }
+      });
+    });
+
+    // Show the back-to-top button after scrolling.
+    const backToTop = document.getElementById("backToTop");
+    window.addEventListener("scroll", () => {
+      backToTop.classList.toggle("show", window.scrollY > 450);
+    });
+  </script>
+</body>
+</html>
